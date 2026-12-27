@@ -12,4 +12,14 @@ export class ContaApi {
   async consultarSemToken() {
     return await this.request.get('/api/banking/account');
   }
+
+  async deposito(token, valor) {
+    return await this.request.post('/api/banking/deposits', {
+      headers: { Authorization: `Bearer ${token}` },
+      data: {
+        amount: valor,
+        description: 'depósito de 100'
+      }
+    });
+  }
 }
